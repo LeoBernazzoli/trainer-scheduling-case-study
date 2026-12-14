@@ -16,7 +16,7 @@
 
 ## The problem
 
-The client runs training courses inside schools across Italy, taught by a network of freelance trainers. Every request from a school comes with its own constraints: specific time slots, often repeating weekly; a catalogue course or a set of skills; in-person or online delivery; and a total number of hours.
+The client organises training courses for schools across Italy, taught by a network of freelance trainers. Every request from a school comes with its own constraints: specific time slots, often repeating weekly; a catalogue course or a set of skills; in-person or online delivery; and a total number of hours.
 
 For each request, the scheduling team has to find trainers who:
 
@@ -198,7 +198,7 @@ flowchart LR
 ## Technical decisions and trade-offs
 
 **1. All data access goes through the API, with RLS as a backstop.**
-Roles are enforced in one place, the API. Every table also has Row Level Security switched on: access is denied by default, with narrow self-read policies only. *Trade-off:* every screen needs an endpoint, but the public key that ships to the browser exposes nothing. Supabase's security advisor is part of the routine: no permissive policies, and browser roles cannot execute database functions.
+Roles are enforced in one place, the API. Every table also has Row Level Security switched on: access is denied by default, with narrow self-read policies only. *Trade-off:* every screen needs an endpoint, but the public key that ships to the browser exposes nothing. Checked with Supabase's security advisor: no permissive policies, and browser roles can't execute database functions.
 
 **2. Invariants live in PostgreSQL, not only in application code.**
 Exclusion constraints and triggers make double bookings impossible rather than unlikely, even under concurrent edits. *Trade-off:* every database error has to be translated into a clear message for the operators, which the API does.
