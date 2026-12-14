@@ -246,15 +246,7 @@ flowchart LR
 
 ## My role
 
-- Sole developer from the first commit: architecture, data model and migrations, the FastAPI backend, both Next.js frontends, CI/CD, and hosting on Vercel, Railway and Supabase.
-- TODO(confirm): worked directly with the client's scheduling team, turning their feedback into features.
-- TODO(confirm): wrote the technical documentation and operational runbooks for the client, and answered their IT security questionnaire.
-
-## Results
-
-- TODO(confirm): in production since …
-- TODO(confirm): number of trainers and operators using it
-- TODO(confirm): what changed for the scheduling team
+I have been the sole developer since the first commit, responsible for the architecture, the data model and migrations, the FastAPI backend, both Next.js frontends, CI/CD, and hosting on Vercel, Railway and Supabase.
 
 ---
 
