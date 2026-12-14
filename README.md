@@ -198,7 +198,7 @@ flowchart LR
 ## Technical decisions and trade-offs
 
 **1. All data access goes through the API, with RLS as a backstop.**
-Roles are enforced in one place, the API. Every table also has Row Level Security switched on: access is denied by default, with narrow self-read policies only. *Trade-off:* every screen needs an endpoint, but the public key that ships to the browser exposes nothing. An audit with Supabase's security advisor found two leftover permissive read policies and the default public `EXECUTE` grants on database functions. A migration removed both.
+Roles are enforced in one place, the API. Every table also has Row Level Security switched on: access is denied by default, with narrow self-read policies only. *Trade-off:* every screen needs an endpoint, but the public key that ships to the browser exposes nothing. Supabase's security advisor is part of the routine: no permissive policies, and browser roles cannot execute database functions.
 
 **2. Invariants live in PostgreSQL, not only in application code.**
 Exclusion constraints and triggers make double bookings impossible rather than unlikely, even under concurrent edits. *Trade-off:* every database error has to be translated into a clear message for the operators, which the API does.
